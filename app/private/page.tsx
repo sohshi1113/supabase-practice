@@ -20,6 +20,9 @@ export default async function PrivatePage({
     const { data } = await supabase.auth.getClaims();
 
     // ログインしていなければ、ページを渡さずにログイン画面へ移す
+    if (!data) {
+        redirect("/login?next=/private");
+    }
     // 自分のメモを読み込む（まだ保存していなければ null）
     const { data: note } = await supabase
         .from("notes")
